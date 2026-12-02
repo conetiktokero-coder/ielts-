@@ -10,6 +10,13 @@ App personal para preparar el IELTS Academic. Funciona sin conexión (GitHub Pag
 - `index.html` (estilos y estructura) · `app.js` (lógica) · `data.js` (todo el contenido)
 - `sw.js`: caché sin conexión. Sube la versión de `C` cuando cambies la app.
 
+## Práctica
+- `READ_TESTS` y `LIS_TESTS` en `data.js`: textos y guiones originales. Audio de los diálogos: `audio/lis-<id>.mp3` (`tools/gen_dialogues.py`).
+
+## Antes de subir
+- `node tools/check_audio.js --write`: comprueba que no falta audio y rehace `audio/index.json`.
+- Sube `VERSION` en `app.js` y `version.json` (la app avisa de que hay versión nueva) y `C` en `sw.js`.
+
 ## Regenerar el audio
 ```
 pip install kokoro-onnx soundfile   # y ffmpeg
